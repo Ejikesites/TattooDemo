@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ink Legacy Tattoo Studio - Custom Tattoo Art</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #e63946;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --light-gray: #1a1a1a;
+            --accent-orange: #f77f00;
+            --white: #ffffff;
+            --text-gray: #b0b0b0;
+            --border-gray: #2a2a2a;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--dark-bg);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 12px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .top-bar strong {
+            font-weight: 700;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 30px rgba(230, 57, 70, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid var(--primary-red);
+        }
+
+        .header.scrolled {
+            background: rgba(10, 10, 10, 0.98);
+            box-shadow: 0 4px 40px rgba(230, 57, 70, 0.3);
+        }
+
+        .top-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled .top-header {
+            padding: 8px 0;
+        }
+
+        .top-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .studio-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .studio-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .consult-btn {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 10px 28px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .consult-btn:hover {
+            background: var(--accent-orange);
+            transform: scale(1.05);
+        }
+
+        /* Navigation */
+        .navbar {
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled .navbar {
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 3rem;
+            color: var(--white);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled .logo h1 {
+            font-size: 2.5rem;
+        }
+
+        .logo h1 span {
+            color: var(--primary-red);
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: -8px;
+            font-family: 'Oswald', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled .logo p {
+            font-size: 0.7rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary-red);
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-7px, 7px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-7px, -7px);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(230, 57, 70, 0.03) 2px,
+                rgba(230, 57, 70, 0.03) 4px
+            );
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            background: var(--primary-red);
+            color: var(--white);
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: 6rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1;
+            animation: fadeInUp 0.8s ease 0.2s both;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            color: var(--text-gray);
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.4s both;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: var(--white);
+            border: 2px solid var(--primary-red);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--dark-bg);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            color: var(--primary-red);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            color: var(--white);
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--light-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border: 3px solid var(--primary-red);
+            box-shadow: 10px 10px 0 var(--border-gray);
+        }
+
+        .about-text h3 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            line-height: 1.9;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 25px;
+            background: var(--dark-bg);
+            border: 2px solid var(--border-gray);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            color: var(--primary-red);
+            font-weight: 700;
+            display: block;
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* Styles Section */
+        .styles-section {
+            background: var(--dark-bg);
+        }
+
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .style-card {
+            background: var(--light-gray);
+            border: 2px solid var(--border-gray);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .style-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(230, 57, 70, 0.3);
+        }
+
+        .style-image {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .style-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 30px;
+        }
+
+        .style-title {
+            font-size: 2rem;
+            color: var(--white);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .style-content {
+            padding: 30px;
+        }
+
+        .style-description {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .style-link {
+            color: var(--primary-red);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .style-link:hover {
+            color: var(--accent-orange);
+        }
+
+        /* Artists Section */
+        .artists-section {
+            background: var(--light-gray);
+        }
+
+        .artists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .artist-card {
+            background: var(--dark-bg);
+            border: 2px solid var(--border-gray);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .artist-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-10px);
+        }
+
+        .artist-image {
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-bottom: 3px solid var(--primary-red);
+        }
+
+        .artist-content {
+            padding: 30px 25px;
+        }
+
+        .artist-name {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .artist-specialty {
+            color: var(--primary-red);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .artist-bio {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: var(--dark-bg);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: var(--light-gray);
+            border: 2px solid var(--border-gray);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+
+        .pricing-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .pricing-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pricing-description {
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .pricing-amount {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            font-weight: 700;
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        .pricing-period {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Booking Form */
+        .booking-section {
+            background: var(--light-gray);
+        }
+
+        .booking-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--dark-bg);
+            padding: 50px;
+            border: 3px solid var(--primary-red);
+            box-shadow: 15px 15px 0 var(--border-gray);
+        }
+
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            color: var(--white);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 15px 20px;
+            border: 2px solid var(--border-gray);
+            border-radius: 0;
+            font-size: 1rem;
+            font-family: 'Roboto', sans-serif;
+            transition: all 0.3s ease;
+            background: var(--light-gray);
+            color: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 18px 50px;
+            border: 2px solid var(--primary-red);
+            border-radius: 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .submit-btn:hover {
+            background: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.4);
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 50px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-red);
+            color: var(--white);
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin: 0 auto 30px;
+            animation: scaleIn 0.5s ease;
+            border: 3px solid var(--border-gray);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0) rotate(0deg); }
+            to { transform: scale(1) rotate(360deg); }
+        }
+
+        .success-message h3 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .success-message p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .reset-btn {
+            background: var(--light-gray);
+            color: var(--white);
+            padding: 15px 40px;
+            border: 2px solid var(--border-gray);
+            border-radius: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .reset-btn:hover {
+            background: var(--primary-red);
+            border-color: var(--primary-red);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--dark-bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .contact-card {
+            background: var(--light-gray);
+            padding: 45px 35px;
+            border: 2px solid var(--border-gray);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-10px);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin: 0 auto 25px;
+            border: 3px solid var(--border-gray);
+        }
+
+        .contact-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .contact-card p {
+            color: var(--text-gray);
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker-bg);
+            color: var(--white);
+            padding: 70px 0 30px;
+            border-top: 3px solid var(--primary-red);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--primary-red);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .footer-section p {
+            color: var(--text-gray);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary-red);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 35px;
+            border-top: 1px solid var(--border-gray);
+            color: var(--text-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-bar {
+                font-size: 0.8rem;
+                padding: 10px 15px;
+            }
+
+            .top-header {
+                padding: 10px 0;
+            }
+
+            .studio-info {
+                font-size: 0.8rem;
+                gap: 15px;
+            }
+
+            .studio-info span:last-child {
+                display: none;
+            }
+
+            .consult-btn {
+                padding: 8px 20px;
+                font-size: 0.85rem;
+            }
+
+            .navbar {
+                padding: 12px 0;
+            }
+
+            .logo h1 {
+                font-size: 2.2rem;
+            }
+
+            .logo p {
+                font-size: 0.7rem;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 135px;
+                flex-direction: column;
+                background: rgba(10, 10, 10, 0.98);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(230, 57, 70, 0.3);
+                padding: 25px 0;
+                gap: 20px;
+                max-height: calc(100vh - 135px);
+                overflow-y: auto;
+                border-top: 2px solid var(--primary-red);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-container {
+                padding: 35px 20px;
+                box-shadow: 10px 10px 0 var(--border-gray);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .styles-grid,
+            .artists-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        🔥 <strong>Walk-ins Welcome!</strong> Same-day consultations available | Call us now! 🔥
+    </div>
+
+    <header class="header">
+        <div class="top-header">
+            <div class="container">
+                <div class="top-header-content">
+                    <div class="studio-info">
+                        <span>📞 +1 (555) INK-TATT</span>
+                        <span>📍 789 Art District, NYC</span>
+                        <span>⏰ Open Daily: 12 PM - 10 PM</span>
+                    </div>
+                    <a href="#booking" class="consult-btn">Free Consultation</a>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-container">
+                    <div class="logo">
+                        <h1><span>INK</span> LEGACY</h1>
+                        <p>Tattoo Studio</p>
+                    </div>
+                    <button class="menu-toggle" id="mobile-menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <ul class="nav-menu" id="nav-menu">
+                        <li><a href="#home" class="nav-link">Home</a></li>
+                        <li><a href="#about" class="nav-link">About</a></li>
+                        <li><a href="#styles" class="nav-link">Styles</a></li>
+                        <li><a href="#artists" class="nav-link">Artists</a></li>
+                        <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                        <li><a href="#booking" class="nav-link">Book Now</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">Since 2015</div>
+                <h2 class="hero-title">Your Story, Our Art</h2>
+                <p class="hero-subtitle">Premium custom tattoos crafted by award-winning artists. Walk-ins welcome, appointments preferred.</p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn btn-primary">Book Appointment</a>
+                    <a href="#styles" class="btn btn-outline">View Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=800" alt="Tattoo Studio">
+                </div>
+                <div class="about-text">
+                    <div class="section-badge">Our Story</div>
+                    <h3>Where Art Meets Skin</h3>
+                    <p>Ink Legacy has been NYC's premier tattoo destination since 2015. Our award-winning artists specialize in custom designs that tell your unique story.</p>
+                    <p>From traditional to contemporary, black & grey to full color, we bring your vision to life with precision, artistry, and the highest safety standards.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">10K+</span>
+                            <span class="stat-label">Tattoos Done</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Awards Won</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="styles" class="styles-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">What We Do</div>
+                <h2 class="section-title">Tattoo Styles</h2>
+                <p class="section-description">From classic designs to modern masterpieces, we specialize in diverse tattoo styles</p>
+            </div>
+            
+            <div class="styles-grid">
+                <div class="style-card">
+                    <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1568515387631-8b650bbcdb90?w=800');">
+                        <div class="style-overlay">
+                            <h3 class="style-title">Traditional</h3>
+                        </div>
+                    </div>
+                    <div class="style-content">
+                        <p class="style-description">Bold lines, bright colors, and iconic imagery. Classic American traditional tattoos that stand the test of time.</p>
+                        <a href="#booking" class="style-link">Book This Style →</a>
+                    </div>
+                </div>
+
+                <div class="style-card">
+                    <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1590246814883-57c511ad5fb3?w=800');">
+                        <div class="style-overlay">
+                            <h3 class="style-title">Realism</h3>
+                        </div>
+                    </div>
+                    <div class="style-content">
+                        <p class="style-description">Photorealistic portraits and designs that capture every detail with stunning accuracy and depth.</p>
+                        <a href="#booking" class="style-link">Book This Style →</a>
+                    </div>
+                </div>
+
+                <div class="style-card">
+                    <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=800');">
+                        <div class="style-overlay">
+                            <h3 class="style-title">Black & Grey</h3>
+                        </div>
+                    </div>
+                    <div class="style-content">
+                        <p class="style-description">Sophisticated monochrome designs with incredible shading and dimension. Perfect for portraits and detailed work.</p>
+                        <a href="#booking" class="style-link">Book This Style →</a>
+                    </div>
+                </div>
+
+                <div class="style-card">
+                    <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?w=800');">
+                        <div class="style-overlay">
+                            <h3 class="style-title">Japanese</h3>
+                        </div>
+                    </div>
+                    <div class="style-content">
+                        <p class="style-description">Traditional Irezumi with koi, dragons, and cherry blossoms. Rich in symbolism and stunning detail.</p>
+                        <a href="#booking" class="style-link">Book This Style →</a>
+                    </div>
+                </div>
+
+                <div class="style-card">
+                    <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=800');">
+                        <div class="style-overlay">
+                            <h3 class="style-title">Geometric</h3>
+                        </div>
+                    </div>
+                    <div class="style-content">
+                        <p class="style-description">Modern designs with precise lines, patterns, and sacred geometry. Clean and contemporary aesthetic.</p>
+                        <a href="#booking" class="style-link">Book This Style →</a>
+                    </div>
+                </div>
+
+                <div class="style-card">
+                    <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1611195974763-414204068ba4?w=800');">
+                        <div class="style-overlay">
+                            <h3 class="style-title">Watercolor</h3>
+                        </div>
+                    </div>
+                    <div class="style-content">
+                        <p class="style-description">Vibrant, flowing designs that mimic watercolor paintings. Artistic and unique expression.</p>
+                        <a href="#booking" class="style-link">Book This Style →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="artists" class="artists-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Meet The Team</div>
+                <h2 class="section-title">Our Artists</h2>
+                <p class="section-description">Award-winning tattoo artists with years of experience and unique styles</p>
+            </div>
+            
+            <div class="artists-grid">
+                <div class="artist-card">
+                    <div class="artist-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800');"></div>
+                    <div class="artist-content">
+                        <h3 class="artist-name">Jake Morrison</h3>
+                        <div class="artist-specialty">Traditional & Neo-Traditional</div>
+                        <p class="artist-bio">15+ years experience. Specializing in bold traditional work with modern twists. Award-winning artist.</p>
+                    </div>
+                </div>
+
+                <div class="artist-card">
+                    <div class="artist-image" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800');"></div>
+                    <div class="artist-content">
+                        <h3 class="artist-name">Sarah Chen</h3>
+                        <div class="artist-specialty">Realism & Portraits</div>
+                        <p class="artist-bio">Master of photorealistic tattoos. Specializes in portraits and nature scenes with stunning detail.</p>
+                    </div>
+                </div>
+
+                <div class="artist-card">
+                    <div class="artist-image" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800');"></div>
+                    <div class="artist-content">
+                        <h3 class="artist-name">Marcus King</h3>
+                        <div class="artist-specialty">Black & Grey</div>
+                        <p class="artist-bio">Expert in black & grey realism. Creates depth and dimension through masterful shading techniques.</p>
+                    </div>
+                </div>
+
+                <div class="artist-card">
+                    <div class="artist-image" style="background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800');"></div>
+                    <div class="artist-content">
+                        <h3 class="artist-name">Luna Rodriguez</h3>
+                        <div class="artist-specialty">Geometric & Mandala</div>
+                        <p class="artist-bio">Precision and symmetry specialist. Creates stunning geometric patterns and sacred geometry designs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Investment</div>
+                <h2 class="section-title">Pricing Guide</h2>
+                <p class="section-description">Quality tattoos are an investment. Our pricing reflects experience, skill, and premium materials</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-icon">⚡</div>
+                    <h3 class="pricing-title">Small Tattoo</h3>
+                    <p class="pricing-description">Simple designs under 2 inches. Perfect for first-timers or small meaningful pieces.</p>
+                    <div class="pricing-amount">$100+</div>
+                    <span class="pricing-period">Starting Price</span>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-icon">🎨</div>
+                    <h3 class="pricing-title">Medium Tattoo</h3>
+                    <p class="pricing-description">Custom designs 2-5 inches. Most popular size for detailed artwork.</p>
+                    <div class="pricing-amount">$250+</div>
+                    <span class="pricing-period">Starting Price</span>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-icon">🔥</div>
+                    <h3 class="pricing-title">Large Tattoo</h3>
+                    <p class="pricing-description">Complex pieces over 5 inches. Full sleeves, backs, and major projects.</p>
+                    <div class="pricing-amount">$500+</div>
+                    <span class="pricing-period">Starting Price</span>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-icon">⏰</div>
+                    <h3 class="pricing-title">Hourly Rate</h3>
+                    <p class="pricing-description">For extensive projects and custom work. Rate varies by artist experience.</p>
+                    <div class="pricing-amount">$150-250</div>
+                    <span class="pricing-period">Per Hour</span>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-icon">🎯</div>
+                    <h3 class="pricing-title">Cover-Up</h3>
+                    <p class="pricing-description">Transform old tattoos into new masterpieces. Consultation required.</p>
+                    <div class="pricing-amount">$300+</div>
+                    <span class="pricing-period">Starting Price</span>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-icon">✨</div>
+                    <h3 class="pricing-title">Touch-Up</h3>
+                    <p class="pricing-description">Free touch-ups within 6 months for tattoos done at our studio.</p>
+                    <div class="pricing-amount">FREE</div>
+                    <span class="pricing-period">First 6 Months</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Get Started</div>
+                <h2 class="section-title">Book Your Session</h2>
+                <p class="section-description">Fill out the form below and we'll get back to you within 24 hours to discuss your tattoo</p>
+            </div>
+            
+            <div class="booking-container">
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientName">Full Name *</label>
+                            <input type="text" id="clientName" name="clientName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="clientAge">Age *</label>
+                            <input type="number" id="clientAge" name="clientAge" required placeholder="18+" min="18">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientEmail">Email Address *</label>
+                            <input type="email" id="clientEmail" name="clientEmail" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="clientPhone">Phone Number *</label>
+                            <input type="tel" id="clientPhone" name="clientPhone" required placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tattooStyle">Preferred Style *</label>
+                            <select id="tattooStyle" name="tattooStyle" required>
+                                <option value="">Select Style</option>
+                                <option value="traditional">Traditional</option>
+                                <option value="realism">Realism</option>
+                                <option value="blackgrey">Black & Grey</option>
+                                <option value="japanese">Japanese</option>
+                                <option value="geometric">Geometric</option>
+                                <option value="watercolor">Watercolor</option>
+                                <option value="other">Other/Not Sure</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tattooSize">Size Estimate *</label>
+                            <select id="tattooSize" name="tattooSize" required>
+                                <option value="">Select Size</option>
+                                <option value="small">Small (Under 2")</option>
+                                <option value="medium">Medium (2-5")</option>
+                                <option value="large">Large (5"+)</option>
+                                <option value="sleeve">Full Sleeve</option>
+                                <option value="back">Back Piece</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="preferredArtist">Preferred Artist</label>
+                            <select id="preferredArtist" name="preferredArtist">
+                                <option value="">No Preference</option>
+                                <option value="jake">Jake Morrison</option>
+                                <option value="sarah">Sarah Chen</option>
+                                <option value="marcus">Marcus King</option>
+                                <option value="luna">Luna Rodriguez</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="preferredDate">Preferred Date</label>
+                            <input type="date" id="preferredDate" name="preferredDate">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bodyPlacement">Body Placement *</label>
+                        <input type="text" id="bodyPlacement" name="bodyPlacement" required placeholder="e.g., forearm, shoulder, back">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tattooDescription">Describe Your Tattoo Idea *</label>
+                        <textarea id="tattooDescription" name="tattooDescription" rows="5" required placeholder="Tell us about your design idea, style preferences, and any reference images you have..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Request</button>
+                </form>
+
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <div class="success-icon">✓</div>
+                    <h3>Request Received!</h3>
+                    <p>Thanks for reaching out to Ink Legacy! One of our artists will review your request and contact you within 24 hours to discuss your tattoo design and schedule a consultation.</p>
+                    <button onclick="resetBookingForm()" class="reset-btn">Submit Another Request</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Visit Us</div>
+                <h2 class="section-title">Find Our Studio</h2>
+                <p class="section-description">Stop by for a consultation or to check out our portfolio in person</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Location</h3>
+                    <p>789 Art District Avenue<br>Lower East Side<br>New York, NY 10002<br>United States</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">⏰</div>
+                    <h3>Hours</h3>
+                    <p><strong>Mon-Sat:</strong> 12:00 PM - 10:00 PM<br><strong>Sunday:</strong> 1:00 PM - 8:00 PM<br><strong>Walk-ins welcome!</strong></p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Contact</h3>
+                    <p><strong>Phone:</strong> +1 (555) INK-TATT<br><strong>Email:</strong> info@inklegacy.com<br><strong>Instagram:</strong> @inklegacy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ink Legacy</h3>
+                    <p>NYC's premier custom tattoo studio. Award-winning artists, sterile environment, lifetime guarantee on all work. Your story deserves the best.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#styles">Tattoo Styles</a></li>
+                        <li><a href="#artists">Our Artists</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Custom Designs</a></li>
+                        <li><a href="#">Cover-Ups</a></li>
+                        <li><a href="#">Touch-Ups</a></li>
+                        <li><a href="#">Consultations</a></li>
+                        <li><a href="#">Aftercare</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Important</h3>
+                    <p><strong>Must be 18+</strong> with valid ID<br><strong>Deposit Required</strong> for appointments<br><strong>Free Consultations</strong> available</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ink Legacy Tattoo Studio. All rights reserved. | Health Dept. Licensed | Privacy Policy</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenu.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header shrink on scroll
+        const header = document.querySelector('.header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.style-card, .artist-card, .pricing-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Booking form submission
+        const bookingForm = document.getElementById('bookingForm');
+        const successMessage = document.getElementById('successMessage');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hide form and show success message
+            bookingForm.style.display = 'none';
+            successMessage.style.display = 'block';
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Reset form function
+        function resetBookingForm() {
+            bookingForm.reset();
+            bookingForm.style.display = 'flex';
+            successMessage.style.display = 'none';
+        }
+
+        // Set minimum date for booking to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('preferredDate').setAttribute('min', today);
+
+        // Set minimum age to 18
+        document.getElementById('clientAge').setAttribute('min', '18');
+    </script>
+</body>
+</html>
